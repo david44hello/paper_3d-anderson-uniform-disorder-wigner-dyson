@@ -1,0 +1,4 @@
+912ff3f691c797989a9d4982794ca7fbee7e230d69eb86074e09274f22b31886  lean/Anderson3DGOE/Defs/Model.lean
+1325453022faf28244ff5fb9c98af35abaef78a72d590cf72665cccd18e85be4  lean/Anderson3DGOE/Defs/PointProcess.lean
+c71a3ef25b56b2f150ab96f8c9cb03d37646efa6351b007e7a0a27ebb3596b71  lean/Anderson3DGOE/Defs/Inputs.lean
+2f1081f764bc95526077d0989b8628296a7b1bc0a08d6ebcedbdd046d2d8daff  lean/Anderson3DGOE/Paper/Statements.lean
