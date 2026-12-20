@@ -1,0 +1,23 @@
+# Wigner-Dyson Random-Matrix Laws Proven in the 3D Anderson Model with Uniform Disorder
+
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (First version: December 20, 2026 UTC; Lean formalization forthcoming; polished version of paper forthcoming)  
+**Preprint:** [Zenodo (`v1`): 10.5281/zenodo.25440290](https://doi.org/10.5281/zenodo.25440290) · [Latest version (Zenodo): 10.5281/zenodo.25440289](https://doi.org/10.5281/zenodo.25440289)  
+**GitHub release tag:** `v1`
+
+[Read the v1 paper](paper/3d_anderson_uniform_disorder_wigner_dyson_v1.pdf) · [v1 LaTeX source](paper/3d_anderson_uniform_disorder_wigner_dyson_v1.tex)
+
+## Summary
+
+We prove Wigner-Dyson (GOE) bulk eigenvalue statistics at fixed energy for the three-dimensional nearest-neighbor Anderson model on periodic cubes with independent uniform site potentials at sufficiently weak fixed disorder. On growing three-dimensional periodic cubes, for each fixed energy in the delocalized interval $`I_3 = (-6+e_2/2, -6+e_2)`$ near the lower free band edge specified by OpenAI's weak-disorder absolute continuity theorem, the eigenvalue point process unfolded by the continuous positive infinite-volume density of states $`\rho_\lambda(E)`$ of the uniform model converges in distribution to the unit-intensity bulk point process $`\mathcal{S}_1`$ of the Gaussian orthogonal ensemble.
+
+We establish convergence of all fixed-order local factorial moment measures (Theorem 1.1), derive the exact limiting GOE distribution for consecutive local level spacings sampled across a fixed observation window, and identify the distinct length-biased law $`s\,\nu(ds)`$ for the gap containing a predetermined energy (Corollary 1.2). No claim is made for the whole free band, for a gap at a prescribed deterministic index, or for quantum transport.
+
+## Files
+
+- `paper/3d_anderson_uniform_disorder_wigner_dyson_v1.pdf` — Version v1 preprint (20 pages, US Letter)
+- `paper/3d_anderson_uniform_disorder_wigner_dyson_v1.tex` — Standalone LaTeX source (`amsart`) for version v1
+
+## Rights
+
+All rights reserved.
