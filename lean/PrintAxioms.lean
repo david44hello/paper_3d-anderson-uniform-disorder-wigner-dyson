@@ -3,15 +3,21 @@ module
 
 public import Anderson3DGOE
 
-#check @Anderson3DGOE.theorem_1_1_point_process_conv
-#print axioms Anderson3DGOE.theorem_1_1_point_process_conv
-#check @Anderson3DGOE.theorem_1_1_factorial_moments
-#print axioms Anderson3DGOE.theorem_1_1_factorial_moments
-#check @Anderson3DGOE.corollary_1_2_window_spacings
-#print axioms Anderson3DGOE.corollary_1_2_window_spacings
-#check @Anderson3DGOE.corollary_1_2_straddling_gap
-#print axioms Anderson3DGOE.corollary_1_2_straddling_gap
-#check @Anderson3DGOE.lem_5_2_aux_gaussian_limit
-#print axioms Anderson3DGOE.lem_5_2_aux_gaussian_limit
-#check @Anderson3DGOE.lem_6_1_factorial_counts
-#print axioms Anderson3DGOE.lem_6_1_factorial_counts
+#check @Anderson3DGOE.Concrete.main_lemma_6_1_factorial_counts
+#print axioms Anderson3DGOE.Concrete.main_lemma_6_1_factorial_counts
+#check @Anderson3DGOE.Concrete.integrable_fallingFactorial_unfoldedMinorCount
+#print axioms Anderson3DGOE.Concrete.integrable_fallingFactorial_unfoldedMinorCount
+#check @Anderson3DGOE.Concrete.main_lemma_5_2_aux_gaussian_limit
+#print axioms Anderson3DGOE.Concrete.main_lemma_5_2_aux_gaussian_limit
+#check @Anderson3DGOE.Concrete.main_theorem_1_1_a
+#print axioms Anderson3DGOE.Concrete.main_theorem_1_1_a
+#check @Anderson3DGOE.Concrete.main_theorem_1_1_b
+#print axioms Anderson3DGOE.Concrete.main_theorem_1_1_b
+#check @Anderson3DGOE.Concrete.main_corollary_1_2_a
+#print axioms Anderson3DGOE.Concrete.main_corollary_1_2_a
+#check @Anderson3DGOE.Concrete.main_corollary_1_2_b
+#print axioms Anderson3DGOE.Concrete.main_corollary_1_2_b
+#check @Anderson3DGOE.Concrete.main_theorem_1_1_and_corollary_1_2
+#print axioms Anderson3DGOE.Concrete.main_theorem_1_1_and_corollary_1_2
+#check @Anderson3DGOE.Concrete.external_interfaces_nonvacuous
+#print axioms Anderson3DGOE.Concrete.external_interfaces_nonvacuous

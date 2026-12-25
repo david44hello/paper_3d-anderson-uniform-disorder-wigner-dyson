@@ -4,96 +4,170 @@ module
 public import Anderson3DGOE.Defs.Model
 public import Anderson3DGOE.Defs.PointProcess
 public import Anderson3DGOE.Defs.Inputs
+public import Anderson3DGOE.Defs.ConcreteModel
+public import Anderson3DGOE.Concrete.StageInterfaces
 
 @[expose] public section
+
+namespace Anderson3DGOE.Concrete
+
+/-! ### Part I: Concrete Main Paper Statements (Sections 1, 5.3, and 6) -/
+
+/-- **Lemma 6.1 (`lem:counts`, concrete unconditional):**
+Uniform falling-factorial eigenvalue count bound on every principal minor `S ⊆ Λ_L` and every
+bounded interval `J` across all valid comparison laws `law`:
+`𝔼[(M_J(H_{law, S}))_k] ≤ (4 |J| / (λ ρ))^k`. -/
+theorem main_lemma_6_1_factorial_counts (L : ℕ) [NeZero L] (law : ComparisonLaw L)
+    (lam E rhoE : ℝ) (J_cut : ℕ)
+    (hlam : 0 < lam) (hscale : HasValidComparisonScale L lam)
+    (hJ_cut : IsResidualScale (torusSites L) lam J_cut) (hvalid : law.IsValid)
+    (hrho : 0 < rhoE) (J : BoundedInterval) (k : ℕ) (S : Finset (Torus3 L)) :
+    0 ≤ concreteExpectedFallingCount L (comparisonProductLaw L law lam J_cut) S E rhoE J k ∧
+    concreteExpectedFallingCount L (comparisonProductLaw L law lam J_cut) S E rhoE J k ≤
+      ((4 / (lam * rhoE)) * J.length) ^ k := by
+  sorry
+
+/-- **Lemma 6.1 (integrability witness, concrete unconditional):**
+Bochner integrability of `V ↦ (M_J(H_{law, S}))_k` under `comparisonProductLaw L law lam J_cut`,
+confirming `concreteExpectedFallingCount` is a genuine finite expectation. -/
+theorem integrable_fallingFactorial_unfoldedMinorCount (L : ℕ) [NeZero L]
+    (law : ComparisonLaw L) (S : Finset (Torus3 L)) (lam E rhoE : ℝ) (J_cut : ℕ)
+    (hlam : 0 < lam) (hrho : 0 < rhoE) (J : BoundedInterval) (k : ℕ) :
+    MeasureTheory.Integrable (fun V : Torus3 L → ℝ =>
+      (fallingFactorial (unfoldedMinorCount L S E rhoE J V) k : ℝ))
+      (comparisonProductLaw L law lam J_cut) := by
+  sorry
+
+/-- **Lemma 5.2 (`lem:aux`, concrete):**
+Given explicit named hypotheses `P31 : Prop31Concrete` (Sections 2–3), `S1 : ConcreteSine1`
+and `ext : ExternalRMTInputs S1` (`[VV]`/`[APSSS]`), and `aux : Sec5AuxCouplingConcrete P31 S1`
+(Sections 4–5.2 + `[LSY]`), the concrete unfolded eigenvalue Laplace functionals of the
+all-Gaussian-residual comparison model `H^{[0]}` converge to `S1.laplace` for all
+`0 < λ < P31.lam₀` and `E ∈ I_3(P31.e₂)`. -/
+theorem main_lemma_5_2_aux_gaussian_limit
+    (P31 : Prop31Concrete) (S1 : ConcreteSine1)
+    (ext : ExternalRMTInputs S1) (aux : Sec5AuxCouplingConcrete P31 S1)
+    (lam E : ℝ) (hlam0 : 0 < lam) (hlam : lam < P31.lam₀) (hE : E ∈ I3 P31.e₂) :
+    VagueConvViaLaplace
+      (concreteGaussLaplace lam E (P31.rho lam E) (residualIndexSeq lam)) S1.laplace := by
+  sorry
+
+/-- **Theorem 1.1(a) (`thm:main` part 1, concrete):**
+Given explicit named hypotheses `P31 : Prop31Concrete` (Sections 2–3), `S1 : ConcreteSine1`
+and `ext : ExternalRMTInputs S1` (`[VV]`/`[APSSS]`), and `aux : Sec5AuxCouplingConcrete P31 S1`
+(Sections 4–5.2 + `[LSY]`), there exists `λ_0 > 0` such that for every `0 < λ < λ_0`, the
+uniform DOS `ρ_λ` is continuous and strictly positive on `I_3(e_2)`, and for every
+`E ∈ I_3(e_2)`, the concrete unfolded eigenvalue point process `𝒳_N` of the 3D uniform Anderson
+model converges vaguely in distribution (via Laplace functionals on `C_c^+(ℝ)`) to `S1`. -/
+theorem main_theorem_1_1_a
+    (P31 : Prop31Concrete) (S1 : ConcreteSine1)
+    (ext : ExternalRMTInputs S1) (aux : Sec5AuxCouplingConcrete P31 S1) :
+    ∃ lam₀ : ℝ, 0 < lam₀ ∧
+      ∀ lam : ℝ, 0 < lam → lam < lam₀ →
+        ContinuousOn (P31.rho lam) (I3 P31.e₂) ∧
+        (∀ E : ℝ, E ∈ I3 P31.e₂ → 0 < P31.rho lam E) ∧
+        (∀ E : ℝ, E ∈ I3 P31.e₂ →
+          VagueConvViaLaplace (concreteUnifLaplace lam E (P31.rho lam E)) S1.laplace) := by
+  sorry
+
+/-- **Theorem 1.1(b) (`thm:main` part 2, concrete):**
+Given explicit named hypotheses `P31 : Prop31Concrete` (Sections 2–3), `S1 : ConcreteSine1`
+and `ext : ExternalRMTInputs S1` (`[VV]`/`[APSSS]`), and `aux : Sec5AuxCouplingConcrete P31 S1`
+(Sections 4–5.2 + `[LSY]`), there exists `λ_0 > 0` such that for every `0 < λ < λ_0`, every
+`E ∈ I_3(e_2)`, every `k ≥ 1`, and every `O ∈ C_c(ℝ^k)`, the concrete ordered distinct-index
+`k`-th local factorial moments converge to `S1.factMom k O`. -/
+theorem main_theorem_1_1_b
+    (P31 : Prop31Concrete) (S1 : ConcreteSine1)
+    (ext : ExternalRMTInputs S1) (aux : Sec5AuxCouplingConcrete P31 S1) :
+    ∃ lam₀ : ℝ, 0 < lam₀ ∧
+      ∀ (lam E : ℝ) (k : ℕ) (O : (Fin k → ℝ) → ℝ),
+        0 < lam → lam < lam₀ → E ∈ I3 P31.e₂ → 1 ≤ k → IsCompactContK k O →
+        TendstoAtTopReal (concreteUnifFactMom lam E (P31.rho lam E) k O) (S1.factMom k O) := by
+  sorry
+
+/-- **Corollary 1.2(a) (`cor:gaps` part 1, concrete):**
+Given explicit named hypotheses `P31 : Prop31Concrete` (Sections 2–3), `S1 : ConcreteSine1`
+and `ext : ExternalRMTInputs S1` (`[VV]`/`[APSSS]`), and `aux : Sec5AuxCouplingConcrete P31 S1`
+(Sections 4–5.2 + `[LSY]`), there exists `λ_0 > 0` such that for every `0 < λ < λ_0`, every
+`E ∈ I_3(e_2)`, every bounded interval `J` of positive length, and every bounded continuous
+`φ : ℝ → ℝ`, the ratio of expected concrete window gap sum to expected window gap count
+converges to `S1.nuIntegral φ`. -/
+theorem main_corollary_1_2_a
+    (P31 : Prop31Concrete) (S1 : ConcreteSine1)
+    (ext : ExternalRMTInputs S1) (aux : Sec5AuxCouplingConcrete P31 S1) :
+    ∃ lam₀ : ℝ, 0 < lam₀ ∧
+      ∀ (lam E : ℝ) (J : BoundedInterval) (φ : ℝ → ℝ),
+        0 < lam → lam < lam₀ → E ∈ I3 P31.e₂ → 0 < J.length → IsBoundedCont φ →
+        TendstoAtTopReal
+          (fun L => concreteUnifWindowGapSum lam E (P31.rho lam E) J φ L /
+            concreteUnifWindowGapCount lam E (P31.rho lam E) J L)
+          (S1.nuIntegral φ) := by
+  sorry
+
+/-- **Corollary 1.2(b) (`cor:gaps` part 2, concrete):**
+Given explicit named hypotheses `P31 : Prop31Concrete` (Sections 2–3), `S1 : ConcreteSine1`
+and `ext : ExternalRMTInputs S1` (`[VV]`/`[APSSS]`), and `aux : Sec5AuxCouplingConcrete P31 S1`
+(Sections 4–5.2 + `[LSY]`), there exists `λ_0 > 0` such that for every `0 < λ < λ_0`, every
+`E ∈ I_3(e_2)`, every fallback value `missingVal : ℝ`, and every bounded continuous
+`φ : ℝ → ℝ`, the concrete straddling gap containing zero converges in law to the length-biased
+spacing distribution `S1.nuWeightedIntegral id φ`. -/
+theorem main_corollary_1_2_b
+    (P31 : Prop31Concrete) (S1 : ConcreteSine1)
+    (ext : ExternalRMTInputs S1) (aux : Sec5AuxCouplingConcrete P31 S1) :
+    ∃ lam₀ : ℝ, 0 < lam₀ ∧
+      ∀ (lam E missingVal : ℝ) (φ : ℝ → ℝ),
+        0 < lam → lam < lam₀ → E ∈ I3 P31.e₂ → IsBoundedCont φ →
+        TendstoAtTopReal
+          (concreteUnifStraddlingGap lam E (P31.rho lam E) missingVal φ)
+          (S1.nuWeightedIntegral id φ) := by
+  sorry
+
+/-- **Combined Headline Theorem (`Theorem 1.1(a,b)` & `Corollary 1.2(a,b)` with shared `λ_0`):**
+Given explicit named hypotheses `P31 : Prop31Concrete` (Sections 2–3), `S1 : ConcreteSine1`
+and `ext : ExternalRMTInputs S1` (`[VV]`/`[APSSS]`), and `aux : Sec5AuxCouplingConcrete P31 S1`
+(Sections 4–5.2 + `[LSY]`), there exists a single common `λ_0 > 0` such that for every
+`0 < λ < λ_0` and every `E ∈ I_3(e_2)`, continuity and strict positivity of `ρ_λ`, vague
+point-process convergence, all fixed-order local factorial moment limits, window-averaged
+consecutive spacing convergence, and length-biased straddling gap convergence all hold
+simultaneously on the concrete 3D uniform Anderson model. -/
+theorem main_theorem_1_1_and_corollary_1_2
+    (P31 : Prop31Concrete) (S1 : ConcreteSine1)
+    (ext : ExternalRMTInputs S1) (aux : Sec5AuxCouplingConcrete P31 S1) :
+    ∃ lam₀ : ℝ, 0 < lam₀ ∧
+      ∀ lam : ℝ, 0 < lam → lam < lam₀ →
+        ContinuousOn (P31.rho lam) (I3 P31.e₂) ∧
+        (∀ E : ℝ, E ∈ I3 P31.e₂ → 0 < P31.rho lam E) ∧
+        (∀ E : ℝ, E ∈ I3 P31.e₂ →
+          VagueConvViaLaplace (concreteUnifLaplace lam E (P31.rho lam E)) S1.laplace) ∧
+        (∀ (E : ℝ) (k : ℕ) (O : (Fin k → ℝ) → ℝ),
+          E ∈ I3 P31.e₂ → 1 ≤ k → IsCompactContK k O →
+          TendstoAtTopReal (concreteUnifFactMom lam E (P31.rho lam E) k O) (S1.factMom k O)) ∧
+        (∀ (E : ℝ) (J : BoundedInterval) (φ : ℝ → ℝ),
+          E ∈ I3 P31.e₂ → 0 < J.length → IsBoundedCont φ →
+          TendstoAtTopReal
+            (fun L => concreteUnifWindowGapSum lam E (P31.rho lam E) J φ L /
+              concreteUnifWindowGapCount lam E (P31.rho lam E) J L)
+            (S1.nuIntegral φ)) ∧
+        (∀ (E missingVal : ℝ) (φ : ℝ → ℝ),
+          E ∈ I3 P31.e₂ → IsBoundedCont φ →
+          TendstoAtTopReal
+            (concreteUnifStraddlingGap lam E (P31.rho lam E) missingVal φ)
+            (S1.nuWeightedIntegral id φ)) := by
+  sorry
+
+/-! ### Part II: Concrete External-Interface Non-Vacuity Witness -/
+
+/-- Unconditional concrete non-vacuity witness: `ConcreteSine1` and `ExternalRMTInputs` are
+jointly inhabited (via the stationary shifted integer lattice on `[0, 1)`). -/
+theorem external_interfaces_nonvacuous :
+    Nonempty (Σ S1 : ConcreteSine1.{0}, ExternalRMTInputs S1) := by
+  sorry
+
+end Anderson3DGOE.Concrete
 
 namespace Anderson3DGOE
 
 open scoped BigOperators
-
-/-! ### Part I: Main Theorems and Corollaries (Section 1) -/
-
-/-- Theorem 1.1(a) (unfolded point-process convergence and density of states):
-There is `λ_0 > 0` such that, for each fixed `0 < λ < λ_0`, the infinite-volume uniform
-density of states `ρ_λ` is continuous and strictly positive on `I_3 = (-6 + e_2/2, -6 + e_2)`
-(`e_2 ∈ (0, 1/100)`), and for each fixed `E ∈ I_3`, the unfolded eigenvalue point measures
-`𝒳_N = ∑_{i=1}^N δ_{N ρ_λ(E) (λ_i(H) - E)}` of the 3D periodic-cube uniform Anderson model
-converge in distribution for the vague topology (via Laplace functionals) to the unit-intensity
-GOE bulk process `𝒮_1 = Sine_1 / (2π)` as arbitrary integer `L → ∞`. -/
-theorem theorem_1_1_point_process_conv (T : AndersonTheory) (I : PaperInputs T) :
-    ∃ lam₀ : ℝ, 0 < lam₀ ∧
-      ∀ lam : ℝ, 0 < lam → lam < lam₀ →
-        ContinuousOn (T.rho lam) (I3 T.e₂) ∧
-        (∀ E : ℝ, E ∈ I3 T.e₂ → 0 < T.rho lam E) ∧
-        (∀ E : ℝ, E ∈ I3 T.e₂ → VagueConvViaLaplace (T.lapUnif lam E) T.lapS1) := by
-  sorry
-
-/-- Theorem 1.1(b) (convergence of all fixed-order local factorial moment measures):
-There is `λ_0 > 0` such that, for each fixed `0 < λ < λ_0`, each fixed `E ∈ I_3`, every fixed
-`k ≥ 1`, and every `O ∈ C_c(ℝ^k)`, the expected `k`-th local factorial moment sum over ordered
-tuples with distinct indices converges to that of `𝒮_1`. -/
-theorem theorem_1_1_factorial_moments (T : AndersonTheory) (I : PaperInputs T) :
-    ∃ lam₀ : ℝ, 0 < lam₀ ∧
-      ∀ (lam E : ℝ) (k : ℕ) (O : (Fin k → ℝ) → ℝ),
-        0 < lam → lam < lam₀ → E ∈ I3 T.e₂ → 1 ≤ k → IsCompactContK k O →
-        TendstoAtTopReal (fun L => T.factMomUnif lam E L k O) (T.factMomS1 k O) := by
-  sorry
-
-/-- Corollary 1.2(a) (consecutive local level spacing law):
-For `0 < λ < λ_0`, `E ∈ I_3`, any bounded interval `J` of positive length (`0 < J.length`),
-and any bounded continuous test `φ`, the ratio of expected gap sums over `x ∈ 𝒳_N ∩ J`
-(omitting a last point without successor) to the expected number counted converges to
-`∫ φ(s) ν(ds)`, the GOE nearest-neighbor spacing law. -/
-theorem corollary_1_2_window_spacings (T : AndersonTheory) (I : PaperInputs T) :
-    ∃ lam₀ : ℝ, 0 < lam₀ ∧
-      ∀ (lam E : ℝ) (J : BoundedInterval) (φ : ℝ → ℝ),
-        0 < lam → lam < lam₀ → E ∈ I3 T.e₂ → 0 < J.length → IsBoundedCont φ →
-        TendstoAtTopReal
-          (fun L => T.expectedWindowGapSum lam E L J φ / T.expectedWindowCount lam E L J)
-          (T.nuIntegral φ) := by
-  sorry
-
-/-- Corollary 1.2(b) (length-biased straddling gap containing zero):
-For `0 < λ < λ_0`, `E ∈ I_3`, any arbitrary fallback value `missingVal` assigned when an
-endpoint is missing, and any bounded continuous test `φ`, the gap containing `0` in `𝒳_N`
-converges in law to the length-biased distribution `s ν(ds)`. -/
-theorem corollary_1_2_straddling_gap (T : AndersonTheory) (I : PaperInputs T) :
-    ∃ lam₀ : ℝ, 0 < lam₀ ∧
-      ∀ (lam E missingVal : ℝ) (φ : ℝ → ℝ),
-        0 < lam → lam < lam₀ → E ∈ I3 T.e₂ → IsBoundedCont φ →
-        TendstoAtTopReal (fun L => T.expectedStraddlingGap lam E L missingVal φ)
-          (T.nuWeightedIntegral (fun s => s) φ) := by
-  sorry
-
-/-! ### Part II: Deduced Supporting Lemmas (Sections 5–6) -/
-
-/-- Lemma 5.2 (microscopic bulk limit for the all-Gaussian comparison law `H^{[0]}`):
-For `0 < λ < λ_0` and `E ∈ I_3`, the local unfolded point process of `H^{[0]}` (with the
-uniform-model unfolding `N ρ_λ(E)`) converges to `𝒮_1`. Deduced by combining deformed-GOE
-coupling & unfolding, `[LSY]` Theorem 2.2, and `[VV]` Theorem 1 / `[APSSS]` Theorem 2. -/
-theorem lem_5_2_aux_gaussian_limit (T : AndersonTheory) (I : PaperInputs T)
-    (lam E : ℝ) (hlam0 : 0 < lam) (hlam : lam < T.lam₀) (hE : E ∈ I3 T.e₂) :
-    VagueConvViaLaplace (T.lapGauss lam E) T.lapS1 := by
-  sorry
-
-/-- Lemma 6.1 (rescaled factorial moment count bound across all comparison laws and principal
-minors): For `0 < λ < λ_0`, there exists `C > 0` such that for every cube side `L` in the
-valid comparison-law domain (`HasValidComparisonScale L lam`, guaranteeing cutoff `J` exists
-and `v - s ≥ v/2`), every valid comparison law (every deterministic mixed Gaussian/uniform
-pattern at `s = 0` and every all-Gaussian Brownian law `0 ≤ s ≤ N^{-0.9}`), every principal
-minor `minor ⊆ Λ_L` (in particular the full cube `Finset.univ`), every `E ∈ I_3`, every
-bounded interval `J` (including singletons of length `0`), and every positive integer `k ≥ 1`,
-`0 ≤ 𝔼[(M_J(H_{law, minor}))_k] ≤ (C |J|)^k`. Proved by induction on `k` over all principal
-minors from one-step interlacing and one-site spectral averaging. -/
-theorem lem_6_1_factorial_counts (T : AndersonTheory) (I : PaperInputs T)
-    (lam : ℝ) (hlam0 : 0 < lam) (hlam : lam < T.lam₀) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (L : ℕ) [NeZero L] (law : ComparisonLaw L) (minor : Finset (Torus3 L))
-        (E : ℝ) (J : BoundedInterval) (k : ℕ),
-        HasValidComparisonScale L lam → law.IsValid → E ∈ I3 T.e₂ → 1 ≤ k →
-        0 ≤ T.expectedCountFact L law minor lam E J k ∧
-        T.expectedCountFact L law minor lam E J k ≤ (C * J.length) ^ k := by
-  sorry
 
 /-! ### Part III: Unconditional Concrete Mathlib Core Deductions (Sections 1–6) -/
 
@@ -398,7 +472,7 @@ theorem cor_1_2_length_bias_integral (s : ℝ) (hs : 0 ≤ s) :
     (∫ x : ℝ, overlapLength s x) = s := by
   sorry
 
-/-! ### Part IV: Non-Vacuity Consistency Witness -/
+/-! ### Part IV: Abstract Interface Consistency Witness -/
 
 /-- Consistency witness: `AndersonTheory` together with `PaperInputs` is genuinely inhabited
 (attests logical consistency of the abstract interface; does not construct the physical

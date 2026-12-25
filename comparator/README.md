@@ -1,6 +1,6 @@
 # Comparator Verification
 
-This folder contains the `lake comparator` challenge file (`Challenge.lean`), the configuration (`comparator.json`), and the Lake manifest setup for checking the formalization against the frozen theorem statements.
+This folder contains the `lake comparator` challenge file (`Challenge.lean`), the configuration (`comparator.json`), and the Lake manifest setup for checking all 42 declarations in the formalization against the frozen theorem statements (all concrete main statements of Sections 1, 5.3, and 6, the concrete external-interface non-vacuity witness, and all 32 unconditional deterministic Mathlib cores plus the abstract consistency witness).
 
 ## How to verify
 

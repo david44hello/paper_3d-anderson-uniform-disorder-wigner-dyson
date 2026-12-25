@@ -4,6 +4,8 @@ module
 public import Anderson3DGOE.Defs.Model
 public import Anderson3DGOE.Defs.PointProcess
 public import Anderson3DGOE.Defs.Inputs
+public import Anderson3DGOE.Defs.ConcreteModel
+public import Anderson3DGOE.Concrete.StageInterfaces
 import Anderson3DGOE.Proofs.ModelScales
 import Anderson3DGOE.Proofs.MatrixResolvent
 import Anderson3DGOE.Proofs.ReplacementTaylor
