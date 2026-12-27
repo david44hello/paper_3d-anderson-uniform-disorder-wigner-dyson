@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-27 08:45:28 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `e6b4ce4e22b1faed8e0237809722015fbb25cf912bc791cd35c29b3c1940403b`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-27 08:45:22 UTC** (signed by DigiCert, serial `0x7506417FE379CB27D43F3CE0E1F0E7C1`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-27 08:45 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981817 at 2026-12-27 08:51:47 UTC** (block hash `0000000000000000000155c2f98f77c2d760c2d3b8c7e4d28ecbe653f590daa2`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `e6b4ce4e22b1faed8e0237809722015fbb25cf912bc791cd35c29b3c1940403b`) at **`2026-12-27 08:45:22 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `3d_anderson_uniform_disorder_wigner_dyson_v3.pdf.tsr` certifies `3d_anderson_uniform_disorder_wigner_dyson_v3.pdf` (SHA-256 `c6577889cbadaa3743c629c48483c9007a67947186aa8868d3396cf56c98856e`) at **`2026-12-27 08:45:22 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `e6b4ce4e22b1faed8e0237809722015fbb25cf912bc791cd35c29b3c1940403b`) — **Pending Bitcoin confirmation — submitted 2026-12-27 08:45 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `3d_anderson_uniform_disorder_wigner_dyson_v3.pdf.ots` certifies `3d_anderson_uniform_disorder_wigner_dyson_v3.pdf` (SHA-256 `c6577889cbadaa3743c629c48483c9007a67947186aa8868d3396cf56c98856e`) — **Pending Bitcoin confirmation — submitted 2026-12-27 08:45 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `e6b4ce4e22b1faed8e0237809722015fbb25cf912bc791cd35c29b3c1940403b`) — **Confirmed in Bitcoin block #981817 at `2026-12-27 08:51:47 UTC`** (block `0000000000000000000155c2f98f77c2d760c2d3b8c7e4d28ecbe653f590daa2`).
+- **OpenTimestamps (`.ots`):** `3d_anderson_uniform_disorder_wigner_dyson_v3.pdf.ots` certifies `3d_anderson_uniform_disorder_wigner_dyson_v3.pdf` (SHA-256 `c6577889cbadaa3743c629c48483c9007a67947186aa8868d3396cf56c98856e`) — **Confirmed in Bitcoin block #981817 at `2026-12-27 08:51:47 UTC`** (block `0000000000000000000155c2f98f77c2d760c2d3b8c7e4d28ecbe653f590daa2`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25679717
